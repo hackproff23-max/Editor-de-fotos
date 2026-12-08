@@ -2887,6 +2887,8 @@
     .line 936
     .line 937
     :goto_f
+    invoke-static {v7, v4}, Lfimg;->a(Landroid/graphics/Paint;Landroid/graphics/Path;)V
+
     invoke-virtual {v1, v4, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     .line 938
@@ -3262,6 +3264,8 @@
     .line 1118
     .line 1119
     :cond_2a
+    invoke-static {v7, v4}, Lfimg;->a(Landroid/graphics/Paint;Landroid/graphics/Path;)V
+
     invoke-virtual {v1, v4, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     .line 1120
