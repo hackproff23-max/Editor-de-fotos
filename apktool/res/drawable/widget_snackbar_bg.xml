@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset android:insetLeft="@dimen/widget_snackbar_margin" android:insetRight="@dimen/widget_snackbar_margin" android:insetTop="@dimen/widget_snackbar_margin" android:insetBottom="@dimen/widget_snackbar_margin"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <shape android:shape="rectangle">
+        <corners android:radius="@dimen/widget_snackbar_radius" />
+        <solid android:color="?colorSurfaceInverse" />
+        <padding android:left="@dimen/widget_snackbar_padding_horizontal" android:top="0.0dp" android:right="@dimen/widget_snackbar_padding_horizontal" android:bottom="0.0dp" />
+    </shape>
+</inset>

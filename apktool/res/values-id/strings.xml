@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_batch">Edit Serentak</string>
+    <string name="activity_combine">Combine</string>
+    <string name="activity_compare">Bandingkan Foto</string>
+    <string name="activity_gif">Animasi GIF</string>
+    <string name="activity_pdf">Buat PDF</string>
+    <string name="activity_pdf_capture">Jepret PDF</string>
+    <string name="activity_svg_rasterizer">SVG Rasterizer</string>
+    <string name="activity_video_capture">Jepret Video</string>
+    <string name="activity_web_capture">Jepret Halaman Web</string>
+    <string name="activity_zip">Kompres ke ZIP</string>
+    <string name="app_name">Photo Editor</string>
+    <string name="lang">id</string>
+</resources>

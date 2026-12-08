@@ -1,0 +1,22 @@
+.class public final Lgo2;
+.super Ljava/lang/Object;
+.source "S"
+
+
+# virtual methods
+.method public final serializer()Lny0;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lny0;"
+        }
+    .end annotation
+
+    .line 1
+    sget-object p0, Lfo2;->a:Lfo2;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method

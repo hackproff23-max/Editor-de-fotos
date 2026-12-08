@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="database.db" />
+        <include domain="sharedpref" path="license.xml" />
+        <include domain="sharedpref" path="consent.xml" />
+        <include domain="sharedpref" path="com.iudesk.android.photo.editor_preferences.xml" />
+        <include domain="sharedpref" path="res.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="database.db" />
+        <include domain="sharedpref" path="license.xml" />
+        <include domain="sharedpref" path="consent.xml" />
+        <include domain="sharedpref" path="com.iudesk.android.photo.editor_preferences.xml" />
+        <include domain="sharedpref" path="res.xml" />
+        <include domain="file" path="store" />
+        <include domain="file" path="recent" />
+        <include domain="file" path="autosave" />
+        <include domain="file" path="embed" />
+        <include domain="file" path="embed-backup" />
+        <include domain="file" path="font" />
+        <include domain="file" path="config" />
+        <include domain="external" path="store" />
+        <include domain="external" path="recent" />
+        <include domain="external" path="autosave" />
+        <include domain="external" path="embed" />
+        <include domain="external" path="embed-backup" />
+        <include domain="external" path="font" />
+        <include domain="external" path="config" />
+    </device-transfer>
+</data-extraction-rules>

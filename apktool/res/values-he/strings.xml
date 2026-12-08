@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_batch">עבודה עם קבצים מרובים</string>
+    <string name="activity_combine">שילוב</string>
+    <string name="activity_compare">השוו בין התמונות</string>
+    <string name="activity_gif">אנימציה בפורמט גיף</string>
+    <string name="activity_pdf">יצירת קובץ פי.די.אף</string>
+    <string name="activity_pdf_capture">"המרת פי.די.אף ל ג'ייפג"</string>
+    <string name="activity_svg_rasterizer">SVG המרה לפיקסל</string>
+    <string name="activity_video_capture">לכידת וידאו</string>
+    <string name="activity_web_capture">לכידת דף אינטרנט</string>
+    <string name="activity_zip">דחיסה לקובץ זיפ</string>
+    <string name="app_name">Photo Editor</string>
+    <string name="lang">he</string>
+</resources>

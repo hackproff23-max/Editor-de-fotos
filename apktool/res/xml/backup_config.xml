@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="database.db" />
+    <include domain="sharedpref" path="license.xml" />
+    <include domain="sharedpref" path="consent.xml" />
+    <include domain="sharedpref" path="com.iudesk.android.photo.editor_preferences.xml" />
+    <include domain="sharedpref" path="res.xml" />
+</full-backup-content>

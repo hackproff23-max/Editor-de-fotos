@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset android:insetLeft="@dimen/widget_button_inset" android:insetRight="@dimen/widget_button_inset" android:insetTop="@dimen/widget_button_inset" android:insetBottom="@dimen/widget_button_inset"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <shape android:shape="rectangle">
+        <corners android:radius="@dimen/widget_button_radius" />
+        <solid android:color="@android:color/transparent" />
+        <padding android:left="@dimen/widget_button_padding" android:top="@dimen/widget_button_padding" android:right="@dimen/widget_button_padding" android:bottom="@dimen/widget_button_padding" />
+    </shape>
+</inset>

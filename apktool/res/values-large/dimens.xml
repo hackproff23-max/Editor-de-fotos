@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="abc_config_prefDialogWidth">440.0dp</dimen>
+    <dimen name="abc_dialog_min_width_major">55.000008%</dimen>
+    <dimen name="abc_dialog_min_width_minor">79.99999%</dimen>
+    <dimen name="color_curve_histogram_height">100.0dp</dimen>
+    <dimen name="color_curve_histogram_width">200.0dp</dimen>
+    <dimen name="file_browser_row_thumbnail_height">64.0dp</dimen>
+    <dimen name="file_browser_row_thumbnail_width">64.0dp</dimen>
+    <dimen name="icon_button_height">48.0dp</dimen>
+    <dimen name="icon_button_width">48.0dp</dimen>
+    <dimen name="info_row_padding">10.0dp</dimen>
+    <dimen name="photo_view_knob_radius">22.0dp</dimen>
+    <dimen name="tab_view_left_width">340.0dp</dimen>
+    <dimen name="text_size_base">16.0sp</dimen>
+    <dimen name="text_size_large">18.0sp</dimen>
+    <dimen name="text_size_small">14.0sp</dimen>
+    <dimen name="text_size_xlarge">21.0sp</dimen>
+    <dimen name="text_spacing_extra">4.0dp</dimen>
+    <dimen name="widget_button_min_height">42.0dp</dimen>
+    <dimen name="widget_button_min_width">42.0dp</dimen>
+    <dimen name="widget_dialog_title_text">20.0dp</dimen>
+    <dimen name="widget_drawer_width">320.0dp</dimen>
+</resources>

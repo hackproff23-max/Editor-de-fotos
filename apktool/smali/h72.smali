@@ -1,0 +1,585 @@
+.class public final Lh72;
+.super Ljava/lang/Object;
+.source "S"
+
+
+# static fields
+.field public static final c:Ljava/util/HashMap;
+
+.field public static final d:Lh72;
+
+.field public static final e:Lh72;
+
+
+# instance fields
+.field public final a:Lg72;
+
+.field public final b:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 5
+
+    .line 1
+    new-instance v0, Ljava/util/HashMap;
+
+    .line 2
+    .line 3
+    const/16 v1, 0xa
+
+    .line 4
+    .line 5
+    invoke-direct {v0, v1}, Ljava/util/HashMap;-><init>(I)V
+
+    .line 6
+    .line 7
+    .line 8
+    sput-object v0, Lh72;->c:Ljava/util/HashMap;
+
+    .line 9
+    .line 10
+    new-instance v1, Lh72;
+
+    .line 11
+    .line 12
+    const/4 v2, 0x0
+
+    .line 13
+    sget-object v3, Lg72;->a:Lg72;
+
+    .line 14
+    .line 15
+    invoke-direct {v1, v3, v2}, Lh72;-><init>(Lg72;I)V
+
+    .line 16
+    .line 17
+    .line 18
+    sput-object v1, Lh72;->d:Lh72;
+
+    .line 19
+    .line 20
+    new-instance v1, Lh72;
+
+    .line 21
+    .line 22
+    const/4 v2, 0x1
+
+    .line 23
+    sget-object v4, Lg72;->f:Lg72;
+
+    .line 24
+    .line 25
+    invoke-direct {v1, v4, v2}, Lh72;-><init>(Lg72;I)V
+
+    .line 26
+    .line 27
+    .line 28
+    sput-object v1, Lh72;->e:Lh72;
+
+    .line 29
+    .line 30
+    const-string v1, "none"
+
+    .line 31
+    .line 32
+    invoke-virtual {v0, v1, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 33
+    .line 34
+    .line 35
+    const-string v1, "xMinYMin"
+
+    .line 36
+    .line 37
+    sget-object v2, Lg72;->b:Lg72;
+
+    .line 38
+    .line 39
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 40
+    .line 41
+    .line 42
+    const-string v1, "xMidYMin"
+
+    .line 43
+    .line 44
+    sget-object v2, Lg72;->c:Lg72;
+
+    .line 45
+    .line 46
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 47
+    .line 48
+    .line 49
+    const-string v1, "xMaxYMin"
+
+    .line 50
+    .line 51
+    sget-object v2, Lg72;->d:Lg72;
+
+    .line 52
+    .line 53
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 54
+    .line 55
+    .line 56
+    const-string v1, "xMinYMid"
+
+    .line 57
+    .line 58
+    sget-object v2, Lg72;->e:Lg72;
+
+    .line 59
+    .line 60
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 61
+    .line 62
+    .line 63
+    const-string v1, "xMidYMid"
+
+    .line 64
+    .line 65
+    invoke-virtual {v0, v1, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 66
+    .line 67
+    .line 68
+    const-string v1, "xMaxYMid"
+
+    .line 69
+    .line 70
+    sget-object v2, Lg72;->g:Lg72;
+
+    .line 71
+    .line 72
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 73
+    .line 74
+    .line 75
+    const-string v1, "xMinYMax"
+
+    .line 76
+    .line 77
+    sget-object v2, Lg72;->h:Lg72;
+
+    .line 78
+    .line 79
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 80
+    .line 81
+    .line 82
+    const-string v1, "xMidYMax"
+
+    .line 83
+    .line 84
+    sget-object v2, Lg72;->i:Lg72;
+
+    .line 85
+    .line 86
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 87
+    .line 88
+    .line 89
+    const-string v1, "xMaxYMax"
+
+    .line 90
+    .line 91
+    sget-object v2, Lg72;->j:Lg72;
+
+    .line 92
+    .line 93
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 94
+    .line 95
+    .line 96
+    return-void
+.end method
+
+.method public constructor <init>(Lg72;I)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Lh72;->a:Lg72;
+
+    .line 5
+    .line 6
+    iput p2, p0, Lh72;->b:I
+
+    .line 7
+    .line 8
+    return-void
+.end method
+
+.method public static a(Ljava/lang/String;)Lh72;
+    .locals 3
+
+    .line 1
+    new-instance v0, Ltb;
+
+    .line 2
+    .line 3
+    invoke-direct {v0, p0}, Ltb;-><init>(Ljava/lang/String;)V
+
+    .line 4
+    .line 5
+    .line 6
+    invoke-virtual {v0}, Ltb;->B()V
+
+    .line 7
+    .line 8
+    .line 9
+    invoke-virtual {v0}, Ltb;->v()Ljava/lang/String;
+
+    .line 10
+    .line 11
+    .line 12
+    move-result-object v1
+
+    .line 13
+    const-string v2, "defer"
+
+    .line 14
+    .line 15
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    .line 16
+    .line 17
+    .line 18
+    move-result v2
+
+    .line 19
+    if-eqz v2, :cond_0
+
+    .line 20
+    .line 21
+    invoke-virtual {v0}, Ltb;->B()V
+
+    .line 22
+    .line 23
+    .line 24
+    invoke-virtual {v0}, Ltb;->v()Ljava/lang/String;
+
+    .line 25
+    .line 26
+    .line 27
+    move-result-object v1
+
+    .line 28
+    :cond_0
+    sget-object v2, Lh72;->c:Ljava/util/HashMap;
+
+    .line 29
+    .line 30
+    invoke-virtual {v2, v1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 31
+    .line 32
+    .line 33
+    move-result-object v1
+
+    .line 34
+    check-cast v1, Lg72;
+
+    .line 35
+    .line 36
+    invoke-virtual {v0}, Ltb;->B()V
+
+    .line 37
+    .line 38
+    .line 39
+    invoke-virtual {v0}, Ltb;->n()Z
+
+    .line 40
+    .line 41
+    .line 42
+    move-result v2
+
+    .line 43
+    if-nez v2, :cond_3
+
+    .line 44
+    .line 45
+    invoke-virtual {v0}, Ltb;->v()Ljava/lang/String;
+
+    .line 46
+    .line 47
+    .line 48
+    move-result-object v0
+
+    .line 49
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 50
+    .line 51
+    .line 52
+    const-string v2, "meet"
+
+    .line 53
+    .line 54
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    .line 55
+    .line 56
+    .line 57
+    move-result v2
+
+    .line 58
+    if-nez v2, :cond_2
+
+    .line 59
+    .line 60
+    const-string v2, "slice"
+
+    .line 61
+    .line 62
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    .line 63
+    .line 64
+    .line 65
+    move-result v0
+
+    .line 66
+    if-eqz v0, :cond_1
+
+    .line 67
+    .line 68
+    const/4 p0, 0x2
+
+    .line 69
+    goto :goto_0
+
+    .line 70
+    :cond_1
+    new-instance v0, Lcom/caverock/androidsvg/SVGParseException;
+
+    .line 71
+    .line 72
+    const-string v1, "Invalid preserveAspectRatio definition: "
+
+    .line 73
+    .line 74
+    invoke-virtual {v1, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    .line 75
+    .line 76
+    .line 77
+    move-result-object p0
+
+    .line 78
+    invoke-direct {v0, p0}, Lorg/xml/sax/SAXException;-><init>(Ljava/lang/String;)V
+
+    .line 79
+    .line 80
+    .line 81
+    throw v0
+
+    .line 82
+    :cond_2
+    const/4 p0, 0x1
+
+    .line 83
+    goto :goto_0
+
+    .line 84
+    :cond_3
+    const/4 p0, 0x0
+
+    .line 85
+    :goto_0
+    new-instance v0, Lh72;
+
+    .line 86
+    .line 87
+    invoke-direct {v0, v1, p0}, Lh72;-><init>(Lg72;I)V
+
+    .line 88
+    .line 89
+    .line 90
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 2
+
+    .line 1
+    if-ne p0, p1, :cond_0
+
+    .line 2
+    .line 3
+    goto :goto_0
+
+    .line 4
+    :cond_0
+    if-nez p1, :cond_1
+
+    .line 5
+    .line 6
+    goto :goto_1
+
+    .line 7
+    :cond_1
+    const-class v0, Lh72;
+
+    .line 8
+    .line 9
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 10
+    .line 11
+    .line 12
+    move-result-object v1
+
+    .line 13
+    if-eq v0, v1, :cond_2
+
+    .line 14
+    .line 15
+    goto :goto_1
+
+    .line 16
+    :cond_2
+    check-cast p1, Lh72;
+
+    .line 17
+    .line 18
+    iget-object v0, p0, Lh72;->a:Lg72;
+
+    .line 19
+    .line 20
+    iget-object v1, p1, Lh72;->a:Lg72;
+
+    .line 21
+    .line 22
+    if-ne v0, v1, :cond_3
+
+    .line 23
+    .line 24
+    iget p0, p0, Lh72;->b:I
+
+    .line 25
+    .line 26
+    iget p1, p1, Lh72;->b:I
+
+    .line 27
+    .line 28
+    if-ne p0, p1, :cond_3
+
+    .line 29
+    .line 30
+    :goto_0
+    const/4 p0, 0x1
+
+    .line 31
+    return p0
+
+    .line 32
+    :cond_3
+    :goto_1
+    const/4 p0, 0x0
+
+    .line 33
+    return p0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 2
+
+    .line 1
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    iget-object v1, p0, Lh72;->a:Lg72;
+
+    .line 7
+    .line 8
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 9
+    .line 10
+    .line 11
+    const-string v1, " "
+
+    .line 12
+    .line 13
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 14
+    .line 15
+    .line 16
+    const/4 v1, 0x1
+
+    .line 17
+    iget p0, p0, Lh72;->b:I
+
+    .line 18
+    .line 19
+    if-eq p0, v1, :cond_1
+
+    .line 20
+    .line 21
+    const/4 v1, 0x2
+
+    .line 22
+    if-eq p0, v1, :cond_0
+
+    .line 23
+    .line 24
+    const-string p0, "null"
+
+    .line 25
+    .line 26
+    goto :goto_0
+
+    .line 27
+    :cond_0
+    const-string p0, "slice"
+
+    .line 28
+    .line 29
+    goto :goto_0
+
+    .line 30
+    :cond_1
+    const-string p0, "meet"
+
+    .line 31
+    .line 32
+    :goto_0
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 33
+    .line 34
+    .line 35
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 36
+    .line 37
+    .line 38
+    move-result-object p0
+
+    .line 39
+    return-object p0
+.end method

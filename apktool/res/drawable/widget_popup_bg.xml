@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/widget_popup_radius" />
+    <solid android:color="?colorSurfaceContainerHighest" />
+    <stroke android:width="1.0dp" android:color="?colorOutlineVariant" />
+    <padding android:left="@dimen/widget_popup_padding" android:top="@dimen/widget_popup_padding" android:right="@dimen/widget_popup_padding" android:bottom="@dimen/widget_popup_padding" />
+</shape>

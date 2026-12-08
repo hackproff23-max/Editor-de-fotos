@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_batch">Tareas por Lotes</string>
+    <string name="activity_combine">Combinar</string>
+    <string name="activity_compare">Comparar Imágenes</string>
+    <string name="activity_gif">GIF Animado</string>
+    <string name="activity_pdf">Crear PDF</string>
+    <string name="activity_pdf_capture">"Captura de PDF's"</string>
+    <string name="activity_svg_rasterizer">Conversión SVG - JPG</string>
+    <string name="activity_video_capture">Captura de Video</string>
+    <string name="activity_web_capture">Captura de Páginas Web</string>
+    <string name="activity_zip">Comprimir en ZIP</string>
+    <string name="app_name">Photo Editor</string>
+    <string name="lang">es-US</string>
+</resources>
