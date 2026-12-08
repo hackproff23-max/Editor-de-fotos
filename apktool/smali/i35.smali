@@ -3080,6 +3080,14 @@
 
     iput-object v4, v2, Ll91;->strokeImg:Landroid/graphics/Bitmap;
 
+    iget v4, v7, Ll91;->fillT:I
+
+    iput v4, v2, Ll91;->fillT:I
+
+    iget v4, v7, Ll91;->strokeT:I
+
+    iput v4, v2, Ll91;->strokeT:I
+
     .line 750
     .line 751
     .line 752

@@ -13,6 +13,8 @@
     iget-object v0, p0, Ll91;->fillImg:Landroid/graphics/Bitmap;
     if-eqz v0, :end
     invoke-static {v0, p1, p2}, Lfimg;->sh(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
+    iget v0, p0, Ll91;->fillT:I
+    invoke-static {p1, v0}, Lfimg;->op(Landroid/graphics/Paint;I)V
     :end
     return-void
 .end method
@@ -54,6 +56,8 @@
     invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    const/4 v7, 0x0
+    invoke-static {p0, p1, p2, v7}, Lfimg;->slider(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;Z)V
     return-void
 .end method
 
@@ -89,6 +93,8 @@
     invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    const/4 v7, 0x1
+    invoke-static {p0, p1, p2, v7}, Lfimg;->slider(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;Z)V
     return-void
 .end method
 
@@ -181,6 +187,8 @@
     return-void
     :has
     invoke-static {v1, p0, p1}, Lfimg;->st(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
+    iget v2, v0, Ll91;->strokeT:I
+    invoke-static {p0, v2}, Lfimg;->op(Landroid/graphics/Paint;I)V
     return-void
 .end method
 
@@ -224,4 +232,63 @@
     :catch_0
     const/4 v0, 0x0
     return-object v0
+.end method
+
+.method public static op(Landroid/graphics/Paint;I)V
+    .locals 2
+    invoke-virtual {p0}, Landroid/graphics/Paint;->getAlpha()I
+    move-result v0
+    rsub-int/lit8 v1, p1, 0x64
+    mul-int v0, v0, v1
+    div-int/lit8 v0, v0, 0x64
+    invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setAlpha(I)V
+    return-void
+.end method
+
+.method public static slider(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;Z)V
+    .locals 5
+    const/4 v0, 0x0
+    iget-object v1, p2, Loq2;->v:Ll91;
+    if-eqz v1, :build
+    if-eqz p3, :fill
+    iget v0, v1, Ll91;->strokeT:I
+    goto :build
+    :fill
+    iget v0, v1, Ll91;->fillT:I
+    :build
+    rsub-int/lit8 v0, v0, 0x64
+
+    new-instance v1, Landroid/widget/TextView;
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-static {v1, v0}, Lfimg;->label(Landroid/widget/TextView;I)V
+    invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    new-instance v2, Landroid/widget/SeekBar;
+    invoke-direct {v2, p0}, Landroid/widget/SeekBar;-><init>(Landroid/content/Context;)V
+    const/16 v3, 0x64
+    invoke-virtual {v2, v3}, Landroid/widget/ProgressBar;->setMax(I)V
+    invoke-virtual {v2, v0}, Landroid/widget/ProgressBar;->setProgress(I)V
+    new-instance v3, Lfimg$S;
+    invoke-direct {v3, p2, v1, p3}, Lfimg$S;-><init>(Loq2;Landroid/widget/TextView;Z)V
+    invoke-virtual {v2, v3}, Landroid/widget/SeekBar;->setOnSeekBarChangeListener(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v0, -0x1
+    const/4 v4, -0x2
+    invoke-direct {v3, v0, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {p1, v2, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    return-void
+.end method
+
+.method public static label(Landroid/widget/TextView;I)V
+    .locals 2
+    new-instance v0, Ljava/lang/StringBuilder;
+    const-string v1, "Opacidade da imagem: "
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    const-string v1, "%"
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    return-void
 .end method

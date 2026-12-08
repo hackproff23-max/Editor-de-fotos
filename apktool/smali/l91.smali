@@ -70,6 +70,10 @@
 
 .field public strokeImg:Landroid/graphics/Bitmap;
 
+.field public fillT:I
+
+.field public strokeT:I
+
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
