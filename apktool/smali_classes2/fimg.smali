@@ -1,28 +1,18 @@
 .class public Lfimg;
 .super Ljava/lang/Object;
 
-.field private static b:Landroid/graphics/Bitmap;
+.field public static pt:Ll91;
+.field public static pc:La32;
+.field public static pi:I
 
-.method public static a(Landroid/graphics/Paint;Landroid/graphics/Path;)V
+.method public static a(Ll91;Landroid/graphics/Paint;Landroid/graphics/Path;)V
     .locals 8
-    sget-object v0, Lfimg;->b:Landroid/graphics/Bitmap;
-    if-nez v0, :have
-    const-class v0, Lfimg;
-    invoke-virtual {v0}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
-    move-result-object v0
-    const-string v1, "forma_teste.png"
-    invoke-virtual {v0, v1}, Ljava/lang/ClassLoader;->getResourceAsStream(Ljava/lang/String;)Ljava/io/InputStream;
-    move-result-object v0
+    iget-object v0, p0, Ll91;->fillImg:Landroid/graphics/Bitmap;
     if-eqz v0, :end
-    invoke-static {v0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
-    move-result-object v0
-    if-eqz v0, :end
-    sput-object v0, Lfimg;->b:Landroid/graphics/Bitmap;
-    :have
     new-instance v1, Landroid/graphics/RectF;
     invoke-direct {v1}, Landroid/graphics/RectF;-><init>()V
     const/4 v2, 0x1
-    invoke-virtual {p1, v1, v2}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
+    invoke-virtual {p2, v1, v2}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
     invoke-virtual {v1}, Landroid/graphics/RectF;->width()F
     move-result v2
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
@@ -45,7 +35,74 @@
     sget-object v6, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
     invoke-direct {v5, v0, v6, v6}, Landroid/graphics/BitmapShader;-><init>(Landroid/graphics/Bitmap;Landroid/graphics/Shader$TileMode;Landroid/graphics/Shader$TileMode;)V
     invoke-virtual {v5, v4}, Landroid/graphics/Shader;->setLocalMatrix(Landroid/graphics/Matrix;)V
-    invoke-virtual {p0, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {p1, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
     :end
     return-void
+.end method
+
+.method public static addButtons(Landroid/content/Context;Lgd1;Ll91;La32;I)V
+    .locals 4
+    new-instance v0, Landroid/widget/Button;
+    invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    const-string v1, "Imagem"
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v2, Lfimg$L;
+    const/4 v3, 0x0
+    invoke-direct {v2, v3, p2, p3, p4}, Lfimg$L;-><init>(ILl91;La32;I)V
+    invoke-virtual {v0, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    const/4 v1, -0x1
+    invoke-virtual {p1, v0, v1}, Lgd1;->b(Landroid/view/View;I)V
+    new-instance v0, Landroid/widget/Button;
+    invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    const-string v1, "Remover imagem"
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v2, Lfimg$L;
+    const/4 v3, 0x1
+    invoke-direct {v2, v3, p2, p3, p4}, Lfimg$L;-><init>(ILl91;La32;I)V
+    invoke-virtual {v0, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    const/4 v1, -0x1
+    invoke-virtual {p1, v0, v1}, Lgd1;->b(Landroid/view/View;I)V
+    return-void
+.end method
+
+.method public static load(Landroid/content/Context;Landroid/net/Uri;)Landroid/graphics/Bitmap;
+    .locals 7
+    const/4 v0, 0x0
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    move-result-object v1
+    invoke-virtual {v1, p1}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
+    move-result-object v2
+    new-instance v3, Landroid/graphics/BitmapFactory$Options;
+    invoke-direct {v3}, Landroid/graphics/BitmapFactory$Options;-><init>()V
+    const/4 v4, 0x1
+    iput-boolean v4, v3, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
+    invoke-static {v2, v0, v3}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+    iget v4, v3, Landroid/graphics/BitmapFactory$Options;->outWidth:I
+    iget v5, v3, Landroid/graphics/BitmapFactory$Options;->outHeight:I
+    invoke-static {v4, v5}, Ljava/lang/Math;->max(II)I
+    move-result v4
+    const/4 v5, 0x1
+    :loop
+    const/16 v6, 0x800
+    if-le v4, v6, :done
+    shr-int/lit8 v4, v4, 0x1
+    shl-int/lit8 v5, v5, 0x1
+    goto :loop
+    :done
+    const/4 v6, 0x0
+    iput-boolean v6, v3, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
+    iput v5, v3, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+    invoke-virtual {v1, p1}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
+    move-result-object v2
+    invoke-static {v2, v0, v3}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+    move-result-object v0
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    return-object v0
+    :catch_0
+    const/4 v0, 0x0
+    return-object v0
 .end method

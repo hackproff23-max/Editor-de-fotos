@@ -8307,6 +8307,8 @@
 
     invoke-virtual {v3, v0}, Lp71;->setOnEventListener(Lo71;)V
 
+    invoke-static {v14, v12, v4, v2, v5}, Lfimg;->addButtons(Landroid/content/Context;Lgd1;Ll91;La32;I)V
+
     .line 161
     new-instance v3, Lp71;
 

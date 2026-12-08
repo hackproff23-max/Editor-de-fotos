@@ -1,0 +1,51 @@
+.class public Lfimg$P;
+.super Landroid/app/Activity;
+
+.method public constructor <init>()V
+    .locals 0
+    invoke-direct {p0}, Landroid/app/Activity;-><init>()V
+    return-void
+.end method
+
+.method protected onCreate(Landroid/os/Bundle;)V
+    .locals 3
+    invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
+    if-eqz p1, :go
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+    return-void
+    :go
+    new-instance v0, Landroid/content/Intent;
+    const-string v1, "android.intent.action.GET_CONTENT"
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    const-string v1, "image/*"
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
+    const-string v1, "android.intent.category.OPENABLE"
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
+    const/4 v1, 0x1
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->startActivityForResult(Landroid/content/Intent;I)V
+    return-void
+.end method
+
+.method protected onActivityResult(IILandroid/content/Intent;)V
+    .locals 6
+    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
+    const/4 v0, -0x1
+    if-ne p2, v0, :done
+    if-eqz p3, :done
+    invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
+    move-result-object v1
+    if-eqz v1, :done
+    sget-object v2, Lfimg;->pt:Ll91;
+    if-eqz v2, :done
+    invoke-static {p0, v1}, Lfimg;->load(Landroid/content/Context;Landroid/net/Uri;)Landroid/graphics/Bitmap;
+    move-result-object v3
+    if-eqz v3, :done
+    iput-object v3, v2, Ll91;->fillImg:Landroid/graphics/Bitmap;
+    sget-object v4, Lfimg;->pc:La32;
+    if-eqz v4, :done
+    sget v5, Lfimg;->pi:I
+    invoke-interface {v4, v2, v5}, La32;->o(Lj81;I)V
+    :done
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+    return-void
+.end method
