@@ -68,6 +68,8 @@
 
 .field public fillImg:Landroid/graphics/Bitmap;
 
+.field public strokeImg:Landroid/graphics/Bitmap;
+
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
@@ -911,6 +913,8 @@
 
     .line 1
     move-object/from16 v0, p0
+
+    sput-object v0, Lfimg;->cur:Ll91;
 
     .line 2
     .line 3
@@ -3030,6 +3034,8 @@
     .line 1005
     .line 1006
     .line 1007
+    invoke-static {v7, v5}, Lfimg;->b(Landroid/graphics/Paint;Landroid/graphics/Path;)V
+
     invoke-virtual {v1, v5, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     .line 1008
@@ -3493,6 +3499,8 @@
     .line 1227
     .line 1228
     .line 1229
+    invoke-static {v7, v5}, Lfimg;->b(Landroid/graphics/Paint;Landroid/graphics/Path;)V
+
     invoke-virtual {v1, v5, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     .line 1230

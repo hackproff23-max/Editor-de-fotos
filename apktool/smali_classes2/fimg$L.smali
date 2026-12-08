@@ -14,18 +14,27 @@
 .end method
 
 .method public onClick(Landroid/view/View;)V
-    .locals 4
+    .locals 5
     iget-object v0, p0, Lfimg$L;->o:Loq2;
     iget-object v1, v0, Loq2;->v:Ll91;
     if-eqz v1, :end
     iget v2, p0, Lfimg$L;->m:I
-    if-nez v2, :clear
+    shr-int/lit8 v3, v2, 0x1
+    and-int/lit8 v4, v2, 0x1
+    if-nez v4, :clear
+    if-eqz v3, :f0
+    const/4 v3, 0x1
+    goto :f1
+    :f0
+    const/4 v3, 0x0
+    :f1
+    sput-boolean v3, Lfimg;->ps:Z
     sput-object v1, Lfimg;->pt:Ll91;
     sput-object v0, Lfimg;->po:Loq2;
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
     move-result-object v2
     new-instance v3, Landroid/content/Intent;
-    const-class v1, Lfimg$P;
+    const-class v1, Lfx/P;
     invoke-direct {v3, v2, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
     const/high16 v1, 0x10000000
     invoke-virtual {v3, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
@@ -34,7 +43,12 @@
     return-void
     :clear
     const/4 v2, 0x0
+    if-eqz v3, :fill
+    iput-object v2, v1, Ll91;->strokeImg:Landroid/graphics/Bitmap;
+    goto :inv
+    :fill
     iput-object v2, v1, Ll91;->fillImg:Landroid/graphics/Bitmap;
+    :inv
     invoke-virtual {v0}, Landroid/view/View;->postInvalidate()V
     return-void
 .end method

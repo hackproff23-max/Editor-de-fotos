@@ -5,6 +5,8 @@
 .field public static pc:La32;
 .field public static pi:I
 .field public static po:Loq2;
+.field public static ps:Z
+.field public static cur:Ll91;
 
 .method public static a(Ll91;Landroid/graphics/Paint;Landroid/graphics/Path;)V
     .locals 8
@@ -47,7 +49,7 @@
 .end method
 
 .method public static addButtons(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;)V
-    .locals 7
+    .locals 8
     new-instance v0, Landroid/widget/LinearLayout;
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/4 v1, 0x0
@@ -60,7 +62,8 @@
     const-string v2, "Imagem"
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     new-instance v2, Lfimg$L;
-    invoke-direct {v2, v3, p2}, Lfimg$L;-><init>(ILoq2;)V
+    const/4 v7, 0x0
+    invoke-direct {v2, v7, p2}, Lfimg$L;-><init>(ILoq2;)V
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
     invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
@@ -70,14 +73,100 @@
     const-string v2, "Remover imagem"
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     new-instance v2, Lfimg$L;
-    const/4 v3, 0x1
-    invoke-direct {v2, v3, p2}, Lfimg$L;-><init>(ILoq2;)V
+    const/4 v7, 0x1
+    invoke-direct {v2, v7, p2}, Lfimg$L;-><init>(ILoq2;)V
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v3, 0x0
     invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    return-void
+.end method
+
+.method public static addButtonsS(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;)V
+    .locals 8
+    new-instance v0, Landroid/widget/LinearLayout;
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    const/4 v3, 0x0
+    const/4 v4, -0x2
+    const/high16 v5, 0x3f800000
+    new-instance v1, Landroid/widget/Button;
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    const-string v2, "Imagem"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v2, Lfimg$L;
+    const/4 v7, 0x2
+    invoke-direct {v2, v7, p2}, Lfimg$L;-><init>(ILoq2;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v1, Landroid/widget/Button;
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    const-string v2, "Remover imagem"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v2, Lfimg$L;
+    const/4 v7, 0x3
+    invoke-direct {v2, v7, p2}, Lfimg$L;-><init>(ILoq2;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    return-void
+.end method
+
+.method public static sh(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
+    .locals 8
+    move-object v0, p0
+    if-eqz v0, :end
+    new-instance v1, Landroid/graphics/RectF;
+    invoke-direct {v1}, Landroid/graphics/RectF;-><init>()V
+    const/4 v2, 0x1
+    invoke-virtual {p2, v1, v2}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
+    invoke-virtual {v1}, Landroid/graphics/RectF;->width()F
+    move-result v2
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
+    move-result v3
+    int-to-float v3, v3
+    div-float/2addr v2, v3
+    invoke-virtual {v1}, Landroid/graphics/RectF;->height()F
+    move-result v3
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getHeight()I
+    move-result v4
+    int-to-float v4, v4
+    div-float/2addr v3, v4
+    new-instance v4, Landroid/graphics/Matrix;
+    invoke-direct {v4}, Landroid/graphics/Matrix;-><init>()V
+    invoke-virtual {v4, v2, v3}, Landroid/graphics/Matrix;->setScale(FF)V
+    iget v5, v1, Landroid/graphics/RectF;->left:F
+    iget v6, v1, Landroid/graphics/RectF;->top:F
+    invoke-virtual {v4, v5, v6}, Landroid/graphics/Matrix;->postTranslate(FF)Z
+    new-instance v5, Landroid/graphics/BitmapShader;
+    sget-object v6, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    invoke-direct {v5, v0, v6, v6}, Landroid/graphics/BitmapShader;-><init>(Landroid/graphics/Bitmap;Landroid/graphics/Shader$TileMode;Landroid/graphics/Shader$TileMode;)V
+    invoke-virtual {v5, v4}, Landroid/graphics/Shader;->setLocalMatrix(Landroid/graphics/Matrix;)V
+    invoke-virtual {p1, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    :end
+    return-void
+.end method
+
+.method public static b(Landroid/graphics/Paint;Landroid/graphics/Path;)V
+    .locals 3
+    sget-object v0, Lfimg;->cur:Ll91;
+    if-eqz v0, :end
+    iget-object v1, v0, Ll91;->strokeImg:Landroid/graphics/Bitmap;
+    if-nez v1, :has
+    iget-object v1, v0, Ll91;->fillImg:Landroid/graphics/Bitmap;
+    if-eqz v1, :end
+    const/4 v2, 0x0
+    invoke-virtual {p0, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    :end
+    return-void
+    :has
+    invoke-static {v1, p0, p1}, Lfimg;->sh(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
     return-void
 .end method
 

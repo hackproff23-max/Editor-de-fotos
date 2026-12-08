@@ -3076,6 +3076,10 @@
 
     iput-object v4, v2, Ll91;->fillImg:Landroid/graphics/Bitmap;
 
+    iget-object v4, v7, Ll91;->strokeImg:Landroid/graphics/Bitmap;
+
+    iput-object v4, v2, Ll91;->strokeImg:Landroid/graphics/Bitmap;
+
     .line 750
     .line 751
     .line 752
@@ -4702,6 +4706,8 @@
     .line 1605
     .line 1606
     .line 1607
+    invoke-static {v2, v0, v3}, Lfimg;->addButtonsS(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;)V
+
     new-instance v1, Landroid/widget/Space;
 
     .line 1608

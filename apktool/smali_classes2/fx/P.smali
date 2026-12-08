@@ -1,4 +1,4 @@
-.class public Lfimg$P;
+.class public Lfx/P;
 .super Landroid/app/Activity;
 
 .method public constructor <init>()V
@@ -40,7 +40,13 @@
     invoke-static {p0, v1}, Lfimg;->load(Landroid/content/Context;Landroid/net/Uri;)Landroid/graphics/Bitmap;
     move-result-object v3
     if-eqz v3, :done
+    sget-boolean v4, Lfimg;->ps:Z
+    if-eqz v4, :fillimg
+    iput-object v3, v2, Ll91;->strokeImg:Landroid/graphics/Bitmap;
+    goto :setdone
+    :fillimg
     iput-object v3, v2, Ll91;->fillImg:Landroid/graphics/Bitmap;
+    :setdone
     sget-object v4, Lfimg;->po:Loq2;
     if-eqz v4, :done
     invoke-virtual {v4}, Landroid/view/View;->postInvalidate()V
