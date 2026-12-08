@@ -13,9 +13,9 @@ jobs:
       - run: java -jar apktool.jar b apktool -o base.apk
       - run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          keytool -genkeypair -keystore t.jks -storepass android -keypass android -alias t -keyalg RSA -validity 10000 -dname CN=teste
           $BT/zipalign -f -P 16 4 base.apk aligned.apk
-          $BT/apksigner sign --ks t.jks --ks-pass pass:android --out EditorFotos-teste.apk aligned.apk
+          $BT/apksigner sign --ks editorfotos.jks --ks-pass pass:editorfotos123 --key-pass pass:editorfotos123 --ks-key-alias editorfotos --out EditorFotos-teste.apk aligned.apk
+          $BT/apksigner verify --print-certs EditorFotos-teste.apk
       - uses: actions/upload-artifact@v4
         with:
           name: EditorFotos-teste
