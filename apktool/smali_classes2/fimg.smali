@@ -4,6 +4,7 @@
 .field public static pt:Ll91;
 .field public static pc:La32;
 .field public static pi:I
+.field public static po:Loq2;
 
 .method public static a(Ll91;Landroid/graphics/Paint;Landroid/graphics/Path;)V
     .locals 8
@@ -41,27 +42,42 @@
 .end method
 
 .method public static addButtons(Landroid/content/Context;Lgd1;Ll91;La32;I)V
-    .locals 4
-    new-instance v0, Landroid/widget/Button;
-    invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
-    const-string v1, "Imagem"
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    new-instance v2, Lfimg$L;
+    .locals 0
+    return-void
+.end method
+
+.method public static addButtons(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;)V
+    .locals 7
+    new-instance v0, Landroid/widget/LinearLayout;
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
     const/4 v3, 0x0
-    invoke-direct {v2, v3, p2, p3, p4}, Lfimg$L;-><init>(ILl91;La32;I)V
-    invoke-virtual {v0, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    const/4 v1, -0x1
-    invoke-virtual {p1, v0, v1}, Lgd1;->b(Landroid/view/View;I)V
-    new-instance v0, Landroid/widget/Button;
-    invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
-    const-string v1, "Remover imagem"
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/4 v4, -0x2
+    const/high16 v5, 0x3f800000
+    new-instance v1, Landroid/widget/Button;
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    const-string v2, "Imagem"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v2, Lfimg$L;
+    invoke-direct {v2, v3, p2}, Lfimg$L;-><init>(ILoq2;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v1, Landroid/widget/Button;
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    const-string v2, "Remover imagem"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     new-instance v2, Lfimg$L;
     const/4 v3, 0x1
-    invoke-direct {v2, v3, p2, p3, p4}, Lfimg$L;-><init>(ILl91;La32;I)V
-    invoke-virtual {v0, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    const/4 v1, -0x1
-    invoke-virtual {p1, v0, v1}, Lgd1;->b(Landroid/view/View;I)V
+    invoke-direct {v2, v3, p2}, Lfimg$L;-><init>(ILoq2;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v3, 0x0
+    invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     return-void
 .end method
 

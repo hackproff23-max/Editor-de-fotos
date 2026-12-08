@@ -41,10 +41,9 @@
     move-result-object v3
     if-eqz v3, :done
     iput-object v3, v2, Ll91;->fillImg:Landroid/graphics/Bitmap;
-    sget-object v4, Lfimg;->pc:La32;
+    sget-object v4, Lfimg;->po:Loq2;
     if-eqz v4, :done
-    sget v5, Lfimg;->pi:I
-    invoke-interface {v4, v2, v5}, La32;->o(Lj81;I)V
+    invoke-virtual {v4}, Landroid/view/View;->postInvalidate()V
     :done
     invoke-virtual {p0}, Landroid/app/Activity;->finish()V
     return-void
