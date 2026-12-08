@@ -70,6 +70,8 @@
 
 .field public strokeImg:Landroid/graphics/Bitmap;
 
+.field public adj:[I
+
 .field public fillT:I
 
 .field public strokeT:I
@@ -2901,6 +2903,8 @@
 
     invoke-virtual {v1, v4, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
+    invoke-static {v7}, Lfimg;->done(Landroid/graphics/Paint;)V
+
     .line 938
     .line 939
     .line 940
@@ -3041,6 +3045,8 @@
     invoke-static {v7, v5}, Lfimg;->b(Landroid/graphics/Paint;Landroid/graphics/Path;)V
 
     invoke-virtual {v1, v5, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    invoke-static {v7}, Lfimg;->done(Landroid/graphics/Paint;)V
 
     .line 1008
     .line 1009
@@ -3280,6 +3286,8 @@
 
     invoke-virtual {v1, v4, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
+    invoke-static {v7}, Lfimg;->done(Landroid/graphics/Paint;)V
+
     .line 1120
     .line 1121
     .line 1122
@@ -3506,6 +3514,8 @@
     invoke-static {v7, v5}, Lfimg;->b(Landroid/graphics/Paint;Landroid/graphics/Path;)V
 
     invoke-virtual {v1, v5, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    invoke-static {v7}, Lfimg;->done(Landroid/graphics/Paint;)V
 
     .line 1230
     .line 1231

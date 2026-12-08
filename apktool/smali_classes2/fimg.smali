@@ -15,6 +15,8 @@
     invoke-static {v0, p1, p2}, Lfimg;->sh(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
     iget v0, p0, Ll91;->fillT:I
     invoke-static {p1, v0}, Lfimg;->op(Landroid/graphics/Paint;I)V
+    const/4 v0, 0x0
+    invoke-static {p0, p1, v0}, Lfimg;->cf(Ll91;Landroid/graphics/Paint;I)V
     :end
     return-void
 .end method
@@ -58,6 +60,8 @@
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     const/4 v7, 0x0
     invoke-static {p0, p1, p2, v7}, Lfimg;->slider(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;Z)V
+    const/4 v7, 0x0
+    invoke-static {p0, p1, p2, v7}, Lfimg;->adjust(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;I)V
     return-void
 .end method
 
@@ -95,6 +99,8 @@
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     const/4 v7, 0x1
     invoke-static {p0, p1, p2, v7}, Lfimg;->slider(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;Z)V
+    const/4 v7, 0x4
+    invoke-static {p0, p1, p2, v7}, Lfimg;->adjust(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;I)V
     return-void
 .end method
 
@@ -189,6 +195,8 @@
     invoke-static {v1, p0, p1}, Lfimg;->st(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
     iget v2, v0, Ll91;->strokeT:I
     invoke-static {p0, v2}, Lfimg;->op(Landroid/graphics/Paint;I)V
+    const/4 v2, 0x4
+    invoke-static {v0, p0, v2}, Lfimg;->cf(Ll91;Landroid/graphics/Paint;I)V
     return-void
 .end method
 
@@ -290,5 +298,203 @@
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v0
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    return-void
+.end method
+
+.method public static done(Landroid/graphics/Paint;)V
+    .locals 1
+    const/4 v0, 0x0
+    invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
+    return-void
+.end method
+
+.method public static hue(I)Landroid/graphics/ColorMatrix;
+    .locals 6
+    int-to-double v0, p0
+    const-wide v2, 0x3ffccccccccccccdL
+    mul-double v0, v0, v2
+    invoke-static {v0, v1}, Ljava/lang/Math;->toRadians(D)D
+    move-result-wide v0
+    invoke-static {v0, v1}, Ljava/lang/Math;->cos(D)D
+    move-result-wide v2
+    double-to-float v5, v2
+    invoke-static {v0, v1}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v2
+    double-to-float v2, v2
+    move v1, v5
+    const/16 v0, 0x14
+    new-array v0, v0, [F
+    const/16 v4, 0x12
+    const/high16 v3, 0x3f800000
+    aput v3, v0, v4
+    const v3, 0x3f4978d5
+    mul-float v3, v3, v1
+    const v4, -0x41a5e354
+    mul-float v4, v4, v2
+    add-float v3, v3, v4
+    const v4, 0x3e5a1cac
+    add-float v3, v3, v4
+    const/16 v4, 0x0
+    aput v3, v0, v4
+    const v3, -0x40c8f5c3
+    mul-float v3, v3, v1
+    const v4, -0x40c8f5c3
+    mul-float v4, v4, v2
+    add-float v3, v3, v4
+    const v4, 0x3f370a3d
+    add-float v3, v3, v4
+    const/16 v4, 0x1
+    aput v3, v0, v4
+    const v3, -0x426c8b44
+    mul-float v3, v3, v1
+    const v4, 0x3f6d9168
+    mul-float v4, v4, v2
+    add-float v3, v3, v4
+    const v4, 0x3d9374bc
+    add-float v3, v3, v4
+    const/16 v4, 0x2
+    aput v3, v0, v4
+    const v3, -0x41a5e354
+    mul-float v3, v3, v1
+    const v4, 0x3e126e98
+    mul-float v4, v4, v2
+    add-float v3, v3, v4
+    const v4, 0x3e5a1cac
+    add-float v3, v3, v4
+    const/16 v4, 0x5
+    aput v3, v0, v4
+    const v3, 0x3e91eb85
+    mul-float v3, v3, v1
+    const v4, 0x3e0f5c29
+    mul-float v4, v4, v2
+    add-float v3, v3, v4
+    const v4, 0x3f370a3d
+    add-float v3, v3, v4
+    const/16 v4, 0x6
+    aput v3, v0, v4
+    const v3, -0x426c8b44
+    mul-float v3, v3, v1
+    const v4, -0x416f1aa0
+    mul-float v4, v4, v2
+    add-float v3, v3, v4
+    const v4, 0x3d9374bc
+    add-float v3, v3, v4
+    const/16 v4, 0x7
+    aput v3, v0, v4
+    const v3, -0x41a5e354
+    mul-float v3, v3, v1
+    const v4, -0x40b6872b
+    mul-float v4, v4, v2
+    add-float v3, v3, v4
+    const v4, 0x3e5a1cac
+    add-float v3, v3, v4
+    const/16 v4, 0xa
+    aput v3, v0, v4
+    const v3, -0x40c8f5c3
+    mul-float v3, v3, v1
+    const v4, 0x3f370a3d
+    mul-float v4, v4, v2
+    add-float v3, v3, v4
+    const v4, 0x3f370a3d
+    add-float v3, v3, v4
+    const/16 v4, 0xb
+    aput v3, v0, v4
+    const v3, 0x3f6d9168
+    mul-float v3, v3, v1
+    const v4, 0x3d9374bc
+    mul-float v4, v4, v2
+    add-float v3, v3, v4
+    const v4, 0x3d9374bc
+    add-float v3, v3, v4
+    const/16 v4, 0xc
+    aput v3, v0, v4
+    new-instance v1, Landroid/graphics/ColorMatrix;
+    invoke-direct {v1, v0}, Landroid/graphics/ColorMatrix;-><init>([F)V
+    return-object v1
+.end method
+
+.method public static cf(Ll91;Landroid/graphics/Paint;I)V
+    .locals 9
+    iget-object v0, p0, Ll91;->adj:[I
+    if-eqz v0, :end
+    aget v1, v0, p2
+    add-int/lit8 v2, p2, 0x1
+    aget v2, v0, v2
+    add-int/lit8 v3, p2, 0x2
+    aget v3, v0, v3
+    add-int/lit8 v4, p2, 0x3
+    aget v4, v0, v4
+
+    new-instance v5, Landroid/graphics/ColorMatrix;
+    invoke-direct {v5}, Landroid/graphics/ColorMatrix;-><init>()V
+    add-int/lit8 v3, v3, 0x64
+    int-to-float v3, v3
+    const/high16 v6, 0x42c80000
+    div-float v3, v3, v6
+    invoke-virtual {v5, v3}, Landroid/graphics/ColorMatrix;->setSaturation(F)V
+
+    invoke-static {v4}, Lfimg;->hue(I)Landroid/graphics/ColorMatrix;
+    move-result-object v4
+    invoke-virtual {v5, v4}, Landroid/graphics/ColorMatrix;->postConcat(Landroid/graphics/ColorMatrix;)V
+
+    add-int/lit8 v2, v2, 0x64
+    int-to-float v2, v2
+    div-float v2, v2, v6
+    int-to-float v1, v1
+    const v6, 0x40233333
+    mul-float v1, v1, v6
+    const/high16 v6, 0x3f800000
+    sub-float v6, v6, v2
+    const/high16 v7, 0x43000000
+    mul-float v6, v6, v7
+    add-float v1, v1, v6
+
+    const/16 v6, 0x14
+    new-array v6, v6, [F
+    const/4 v7, 0x0
+    aput v2, v6, v7
+    const/4 v7, 0x6
+    aput v2, v6, v7
+    const/16 v7, 0xc
+    aput v2, v6, v7
+    const/4 v7, 0x4
+    aput v1, v6, v7
+    const/16 v7, 0x9
+    aput v1, v6, v7
+    const/16 v7, 0xe
+    aput v1, v6, v7
+    const/16 v7, 0x12
+    const/high16 v8, 0x3f800000
+    aput v8, v6, v7
+    new-instance v7, Landroid/graphics/ColorMatrix;
+    invoke-direct {v7, v6}, Landroid/graphics/ColorMatrix;-><init>([F)V
+    invoke-virtual {v5, v7}, Landroid/graphics/ColorMatrix;->postConcat(Landroid/graphics/ColorMatrix;)V
+
+    new-instance v7, Landroid/graphics/ColorMatrixColorFilter;
+    invoke-direct {v7, v5}, Landroid/graphics/ColorMatrixColorFilter;-><init>(Landroid/graphics/ColorMatrix;)V
+    invoke-virtual {p1, v7}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
+    :end
+    return-void
+.end method
+
+.method public static adjust(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;I)V
+    .locals 5
+    new-instance v0, Landroid/widget/Button;
+    invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    new-instance v1, Landroid/widget/SeekBar;
+    invoke-direct {v1, p0}, Landroid/widget/SeekBar;-><init>(Landroid/content/Context;)V
+    const/16 v2, 0xc8
+    invoke-virtual {v1, v2}, Landroid/widget/ProgressBar;->setMax(I)V
+    new-instance v2, Lfimg$A;
+    invoke-direct {v2, p2, v0, v1, p3}, Lfimg$A;-><init>(Loq2;Landroid/widget/Button;Landroid/widget/SeekBar;I)V
+    invoke-virtual {v2}, Lfimg$A;->show()V
+    invoke-virtual {v0, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v1, v2}, Landroid/widget/SeekBar;->setOnSeekBarChangeListener(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V
+    invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v3, -0x1
+    const/4 v4, -0x2
+    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {p1, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     return-void
 .end method

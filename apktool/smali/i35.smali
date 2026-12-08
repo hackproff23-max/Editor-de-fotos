@@ -3088,6 +3088,19 @@
 
     iput v4, v2, Ll91;->strokeT:I
 
+    iget-object v4, v7, Ll91;->adj:[I
+
+    if-eqz v4, :fimg_adj
+
+    invoke-virtual {v4}, [I->clone()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, [I
+
+    :fimg_adj
+    iput-object v4, v2, Ll91;->adj:[I
+
     .line 750
     .line 751
     .line 752
