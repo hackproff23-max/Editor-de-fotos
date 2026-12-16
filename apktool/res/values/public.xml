@@ -1801,4 +1801,38 @@
     <public type="xml" name="shape_symbol_008" id="0x7f120018" />
     <public type="xml" name="shape_symbol_009" id="0x7f120019" />
     <public type="xml" name="splits0" id="0x7f12001a" />
+    <public type="xml" name="shape_button_000" id="0x7f12001b" />
+    <public type="xml" name="shape_button_001" id="0x7f12001c" />
+    <public type="xml" name="shape_button_002" id="0x7f12001d" />
+    <public type="xml" name="shape_button_003" id="0x7f12001e" />
+    <public type="xml" name="shape_button_004" id="0x7f12001f" />
+    <public type="xml" name="shape_button_005" id="0x7f120020" />
+    <public type="xml" name="shape_button_006" id="0x7f120021" />
+    <public type="xml" name="shape_button_007" id="0x7f120022" />
+    <public type="xml" name="shape_button_008" id="0x7f120023" />
+    <public type="xml" name="shape_button_009" id="0x7f120024" />
+    <public type="xml" name="shape_button_010" id="0x7f120025" />
+    <public type="xml" name="shape_button_011" id="0x7f120026" />
+    <public type="xml" name="shape_button_012" id="0x7f120027" />
+    <public type="xml" name="shape_button_013" id="0x7f120028" />
+    <public type="xml" name="shape_button_014" id="0x7f120029" />
+    <public type="xml" name="shape_button_015" id="0x7f12002a" />
+    <public type="xml" name="shape_button_016" id="0x7f12002b" />
+    <public type="xml" name="shape_button_017" id="0x7f12002c" />
+    <public type="xml" name="shape_button_018" id="0x7f12002d" />
+    <public type="xml" name="shape_button_019" id="0x7f12002e" />
+    <public type="xml" name="shape_button_020" id="0x7f12002f" />
+    <public type="xml" name="shape_button_021" id="0x7f120030" />
+    <public type="xml" name="shape_button_022" id="0x7f120031" />
+    <public type="xml" name="shape_button_023" id="0x7f120032" />
+    <public type="xml" name="shape_button_024" id="0x7f120033" />
+    <public type="xml" name="shape_button_025" id="0x7f120034" />
+    <public type="xml" name="shape_button_026" id="0x7f120035" />
+    <public type="xml" name="shape_button_027" id="0x7f120036" />
+    <public type="xml" name="shape_button_028" id="0x7f120037" />
+    <public type="xml" name="shape_button_029" id="0x7f120038" />
+    <public type="xml" name="shape_button_030" id="0x7f120039" />
+    <public type="xml" name="shape_button_031" id="0x7f12003a" />
+    <public type="xml" name="shape_button_032" id="0x7f12003b" />
+    <public type="xml" name="shape_button_033" id="0x7f12003c" />
 </resources>
