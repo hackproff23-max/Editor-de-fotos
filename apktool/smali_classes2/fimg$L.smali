@@ -19,6 +19,19 @@
     iget-object v1, v0, Loq2;->v:Ll91;
     if-eqz v1, :end
     iget v2, p0, Lfimg$L;->m:I
+    const/4 v3, 0x4
+    if-lt v2, v3, :normal
+    if-ne v2, v3, :clearsym
+    const/4 v3, 0x1
+    sput-boolean v3, Lfimg;->sm:Z
+    goto :pick
+    :clearsym
+    const/4 v2, 0x0
+    iput-object v2, v1, Ll91;->symImg:Landroid/graphics/Bitmap;
+    goto :inv
+    :normal
+    const/4 v3, 0x0
+    sput-boolean v3, Lfimg;->sm:Z
     shr-int/lit8 v3, v2, 0x1
     and-int/lit8 v4, v2, 0x1
     if-nez v4, :clear
@@ -29,6 +42,7 @@
     const/4 v3, 0x0
     :f1
     sput-boolean v3, Lfimg;->ps:Z
+    :pick
     sput-object v1, Lfimg;->pt:Ll91;
     sput-object v0, Lfimg;->po:Loq2;
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;

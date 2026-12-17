@@ -3088,6 +3088,10 @@
 
     iput v4, v2, Ll91;->strokeT:I
 
+    iget-object v4, v7, Ll91;->symImg:Landroid/graphics/Bitmap;
+
+    iput-object v4, v2, Ll91;->symImg:Landroid/graphics/Bitmap;
+
     iget-object v4, v7, Ll91;->adj:[I
 
     if-eqz v4, :fimg_adj

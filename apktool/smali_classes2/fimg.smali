@@ -6,6 +6,7 @@
 .field public static pi:I
 .field public static po:Loq2;
 .field public static ps:Z
+.field public static sm:Z
 .field public static cur:Ll91;
 
 .method public static a(Ll91;Landroid/graphics/Paint;Landroid/graphics/Path;)V
@@ -58,6 +59,7 @@
     invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    invoke-static {p0, p1, p2}, Lfimg;->symRow(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;)V
     const/4 v7, 0x0
     invoke-static {p0, p1, p2, v7}, Lfimg;->slider(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;Z)V
     const/4 v7, 0x0
@@ -496,5 +498,84 @@
     const/4 v4, -0x2
     invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
     invoke-virtual {p1, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    return-void
+.end method
+
+.method public static symRow(Landroid/content/Context;Landroid/widget/LinearLayout;Loq2;)V
+    .locals 8
+    new-instance v0, Landroid/widget/LinearLayout;
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    const/4 v3, 0x0
+    const/4 v4, -0x2
+    const/high16 v5, 0x3f800000
+    new-instance v1, Landroid/widget/Button;
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    const-string v2, "Imagem do símbolo"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v2, Lfimg$L;
+    const/4 v7, 0x4
+    invoke-direct {v2, v7, p2}, Lfimg$L;-><init>(ILoq2;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v1, Landroid/widget/Button;
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    const-string v2, "Remover símbolo"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v2, Lfimg$L;
+    const/4 v7, 0x5
+    invoke-direct {v2, v7, p2}, Lfimg$L;-><init>(ILoq2;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v6, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v0, v1, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    return-void
+.end method
+
+.method public static sym(Ll91;Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/Path;)V
+    .locals 9
+    iget-object v0, p0, Ll91;->symImg:Landroid/graphics/Bitmap;
+    if-eqz v0, :end
+    new-instance v1, Landroid/graphics/RectF;
+    invoke-direct {v1}, Landroid/graphics/RectF;-><init>()V
+    const/4 v2, 0x1
+    invoke-virtual {p3, v1, v2}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
+    invoke-virtual {v1}, Landroid/graphics/RectF;->width()F
+    move-result v2
+    invoke-virtual {v1}, Landroid/graphics/RectF;->height()F
+    move-result v3
+    const v4, 0x3da3d70a    # 0.08f
+    mul-float v4, v4, v2
+    const v5, 0x3de147ae    # 0.11f
+    mul-float v5, v5, v3
+    invoke-virtual {v1, v4, v5}, Landroid/graphics/RectF;->inset(FF)V
+    const v4, 0x3e99999a    # 0.3f
+    mul-float v2, v2, v4
+    mul-float v3, v3, v4
+    new-instance v4, Landroid/graphics/Path;
+    invoke-direct {v4}, Landroid/graphics/Path;-><init>()V
+    sget-object v5, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+    invoke-virtual {v4, v1, v2, v3, v5}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
+    invoke-virtual {p2}, Landroid/graphics/Paint;->getShader()Landroid/graphics/Shader;
+    move-result-object v6
+    invoke-virtual {p2}, Landroid/graphics/Paint;->getAlpha()I
+    move-result v7
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
+    move-result v8
+    invoke-virtual {p1, v4}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+    invoke-static {v0, p2, v4}, Lfimg;->sh(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
+    const/16 v0, 0xff
+    invoke-virtual {p2, v0}, Landroid/graphics/Paint;->setAlpha(I)V
+    const/4 v0, 0x0
+    invoke-virtual {p2, v0}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
+    invoke-virtual {p1, p3, p2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+    invoke-virtual {p1, v8}, Landroid/graphics/Canvas;->restoreToCount(I)V
+    invoke-virtual {p2, v6}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {p2, v7}, Landroid/graphics/Paint;->setAlpha(I)V
+    :end
     return-void
 .end method

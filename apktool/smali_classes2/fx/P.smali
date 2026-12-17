@@ -40,6 +40,11 @@
     invoke-static {p0, v1}, Lfimg;->load(Landroid/content/Context;Landroid/net/Uri;)Landroid/graphics/Bitmap;
     move-result-object v3
     if-eqz v3, :done
+    sget-boolean v4, Lfimg;->sm:Z
+    if-eqz v4, :nosym
+    iput-object v3, v2, Ll91;->symImg:Landroid/graphics/Bitmap;
+    goto :setdone
+    :nosym
     sget-boolean v4, Lfimg;->ps:Z
     if-eqz v4, :fillimg
     iput-object v3, v2, Ll91;->strokeImg:Landroid/graphics/Bitmap;
