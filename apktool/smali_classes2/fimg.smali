@@ -543,9 +543,47 @@
 .end method
 
 .method public static sym(Ll91;Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/Path;)V
-    .locals 9
+    .locals 10
     iget-object v0, p0, Ll91;->symImg:Landroid/graphics/Bitmap;
     if-eqz v0, :end
+    const/4 v1, 0x0
+    invoke-static {p3, v1}, Lfimg;->ct(Landroid/graphics/Path;I)Landroid/graphics/Path;
+    move-result-object v2
+    const/4 v1, 0x1
+    invoke-static {p3, v1}, Lfimg;->ct(Landroid/graphics/Path;I)Landroid/graphics/Path;
+    move-result-object v3
+    if-eqz v2, :fb
+    if-eqz v3, :fb
+    new-instance v4, Landroid/graphics/RectF;
+    invoke-direct {v4}, Landroid/graphics/RectF;-><init>()V
+    new-instance v5, Landroid/graphics/RectF;
+    invoke-direct {v5}, Landroid/graphics/RectF;-><init>()V
+    const/4 v6, 0x1
+    invoke-virtual {v2, v4, v6}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
+    invoke-virtual {v3, v5, v6}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
+    invoke-virtual {v4, v5}, Landroid/graphics/RectF;->contains(Landroid/graphics/RectF;)Z
+    move-result v6
+    if-eqz v6, :fb
+    invoke-virtual {p2}, Landroid/graphics/Paint;->getShader()Landroid/graphics/Shader;
+    move-result-object v6
+    invoke-virtual {p2}, Landroid/graphics/Paint;->getAlpha()I
+    move-result v7
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
+    move-result v8
+    invoke-virtual {p1, v3}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+    invoke-virtual {p1, v3, p2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+    iget-object v1, p0, Ll91;->z0:Landroid/graphics/RectF;
+    invoke-static {v0, p2, v1}, Lfimg;->shr(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/RectF;)V
+    const/16 v9, 0xff
+    invoke-virtual {p2, v9}, Landroid/graphics/Paint;->setAlpha(I)V
+    const/4 v9, 0x0
+    invoke-virtual {p2, v9}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
+    invoke-virtual {p1, p3, p2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+    invoke-virtual {p1, v8}, Landroid/graphics/Canvas;->restoreToCount(I)V
+    invoke-virtual {p2, v6}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {p2, v7}, Landroid/graphics/Paint;->setAlpha(I)V
+    goto :end
+    :fb
     new-instance v1, Landroid/graphics/RectF;
     invoke-direct {v1}, Landroid/graphics/RectF;-><init>()V
     const/4 v2, 0x1
@@ -637,4 +675,35 @@
     invoke-virtual {v5, v4}, Landroid/graphics/Shader;->setLocalMatrix(Landroid/graphics/Matrix;)V
     invoke-virtual {p1, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
     return-void
+.end method
+
+.method public static ct(Landroid/graphics/Path;I)Landroid/graphics/Path;
+    .locals 6
+    new-instance v0, Landroid/graphics/PathMeasure;
+    const/4 v1, 0x0
+    invoke-direct {v0, p0, v1}, Landroid/graphics/PathMeasure;-><init>(Landroid/graphics/Path;Z)V
+    move v2, p1
+    :lp
+    if-lez v2, :got
+    invoke-virtual {v0}, Landroid/graphics/PathMeasure;->nextContour()Z
+    move-result v3
+    if-eqz v3, :none
+    add-int/lit8 v2, v2, -0x1
+    goto :lp
+    :got
+    invoke-virtual {v0}, Landroid/graphics/PathMeasure;->getLength()F
+    move-result v3
+    const/4 v4, 0x0
+    cmpl-float v5, v3, v4
+    if-lez v5, :none
+    new-instance v4, Landroid/graphics/Path;
+    invoke-direct {v4}, Landroid/graphics/Path;-><init>()V
+    const/4 v5, 0x0
+    const/4 v1, 0x1
+    invoke-virtual {v0, v5, v3, v4, v1}, Landroid/graphics/PathMeasure;->getSegment(FFLandroid/graphics/Path;Z)Z
+    invoke-virtual {v4}, Landroid/graphics/Path;->close()V
+    return-object v4
+    :none
+    const/4 v0, 0x0
+    return-object v0
 .end method
