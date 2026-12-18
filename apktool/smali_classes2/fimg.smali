@@ -15,10 +15,11 @@
 .field public static cur:Ll91;
 
 .method public static a(Ll91;Landroid/graphics/Paint;Landroid/graphics/Path;)V
-    .locals 1
+    .locals 2
     iget-object v0, p0, Ll91;->fillImg:Landroid/graphics/Bitmap;
     if-eqz v0, :end
-    invoke-static {v0, p1, p2}, Lfimg;->sh(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
+    iget-object v1, p0, Ll91;->z0:Landroid/graphics/RectF;
+    invoke-static {v0, p1, v1}, Lfimg;->shr(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/RectF;)V
     iget v0, p0, Ll91;->fillT:I
     invoke-static {p1, v0}, Lfimg;->op(Landroid/graphics/Paint;I)V
     const/4 v0, 0x0
@@ -573,7 +574,8 @@
     move-result v8
     invoke-virtual {p1, v4}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
     invoke-virtual {p1, v4, p2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
-    invoke-static {v0, p2, v4}, Lfimg;->sh(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
+    iget-object v1, p0, Ll91;->z0:Landroid/graphics/RectF;
+    invoke-static {v0, p2, v1}, Lfimg;->shr(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/RectF;)V
     const/16 v0, 0xff
     invoke-virtual {p2, v0}, Landroid/graphics/Paint;->setAlpha(I)V
     const/4 v0, 0x0
@@ -606,5 +608,33 @@
     if-eqz v0, :end
     invoke-virtual {v0}, Landroid/view/View;->postInvalidate()V
     :end
+    return-void
+.end method
+
+.method public static shr(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/RectF;)V
+    .locals 6
+    invoke-virtual {p2}, Landroid/graphics/RectF;->width()F
+    move-result v0
+    invoke-virtual {p2}, Landroid/graphics/RectF;->height()F
+    move-result v1
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
+    move-result v2
+    int-to-float v2, v2
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
+    move-result v3
+    int-to-float v3, v3
+    div-float/2addr v0, v2
+    div-float/2addr v1, v3
+    new-instance v4, Landroid/graphics/Matrix;
+    invoke-direct {v4}, Landroid/graphics/Matrix;-><init>()V
+    invoke-virtual {v4, v0, v1}, Landroid/graphics/Matrix;->setScale(FF)V
+    iget v0, p2, Landroid/graphics/RectF;->left:F
+    iget v1, p2, Landroid/graphics/RectF;->top:F
+    invoke-virtual {v4, v0, v1}, Landroid/graphics/Matrix;->postTranslate(FF)Z
+    sget-object v0, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    new-instance v5, Landroid/graphics/BitmapShader;
+    invoke-direct {v5, p0, v0, v0}, Landroid/graphics/BitmapShader;-><init>(Landroid/graphics/Bitmap;Landroid/graphics/Shader$TileMode;Landroid/graphics/Shader$TileMode;)V
+    invoke-virtual {v5, v4}, Landroid/graphics/Shader;->setLocalMatrix(Landroid/graphics/Matrix;)V
+    invoke-virtual {p1, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
     return-void
 .end method

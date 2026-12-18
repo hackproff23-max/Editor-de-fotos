@@ -64,6 +64,20 @@
     div-float/2addr v4, v1
     sput v4, Lfimg;->asp:F
     :nosp
+    iget-object v0, v2, Ll91;->z0:Landroid/graphics/RectF;
+    invoke-virtual {v0}, Landroid/graphics/RectF;->height()F
+    move-result v5
+    const/high16 v3, 0x3f800000
+    cmpg-float v3, v5, v3
+    if-lez v3, :nz
+    invoke-virtual {v0}, Landroid/graphics/RectF;->width()F
+    move-result v4
+    div-float/2addr v4, v5
+    const v3, 0x3d4ccccd
+    cmpl-float v3, v4, v3
+    if-lez v3, :nz
+    sput v4, Lfimg;->asp:F
+    :nz
     new-instance v5, Landroid/content/Intent;
     const-class v0, Lfx/C;
     invoke-direct {v5, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
