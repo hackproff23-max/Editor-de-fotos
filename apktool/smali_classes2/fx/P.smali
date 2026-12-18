@@ -49,6 +49,21 @@
     const/high16 v4, 0x3f800000
     :aspok
     sput v4, Lfimg;->asp:F
+    const/4 v0, 0x0
+    sput-object v0, Lfimg;->sp:Landroid/graphics/Path;
+    instance-of v0, v2, Lra1;
+    if-eqz v0, :nosp
+    check-cast v2, Lra1;
+    iget-object v0, v2, Lra1;->b1:Lx81;
+    iget-object v1, v0, Lx81;->d:Landroid/graphics/Path;
+    sput-object v1, Lfimg;->sp:Landroid/graphics/Path;
+    iget v4, v0, Lx81;->b:F
+    iget v1, v0, Lx81;->c:F
+    sput v4, Lfimg;->spw:F
+    sput v1, Lfimg;->sph:F
+    div-float/2addr v4, v1
+    sput v4, Lfimg;->asp:F
+    :nosp
     new-instance v5, Landroid/content/Intent;
     const-class v0, Lfx/C;
     invoke-direct {v5, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V

@@ -24,6 +24,10 @@
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
     const/high16 v4, -0x1000000
     invoke-virtual {v3, v4}, Landroid/view/View;->setBackgroundColor(I)V
+    const/4 v4, 0x0
+    const/16 v5, 0x96
+    const/16 v7, 0xc8
+    invoke-virtual {v3, v4, v5, v4, v7}, Landroid/view/View;->setPadding(IIII)V
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v5, -0x1
     const/4 v6, 0x0

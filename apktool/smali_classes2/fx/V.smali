@@ -13,6 +13,9 @@
 .field public p:Landroid/graphics/Paint;
 .field public rf:Landroid/graphics/RectF;
 .field public s:F
+.field public tp:Landroid/graphics/Path;
+.field public mx:Landroid/graphics/Matrix;
+.field public sr:Landroid/graphics/RectF;
 
 .method public constructor <init>(Landroid/content/Context;Landroid/graphics/Bitmap;F)V
     .locals 3
@@ -41,6 +44,15 @@
     new-instance v0, Landroid/graphics/RectF;
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
     iput-object v0, p0, Lfx/V;->rf:Landroid/graphics/RectF;
+    new-instance v0, Landroid/graphics/RectF;
+    invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
+    iput-object v0, p0, Lfx/V;->sr:Landroid/graphics/RectF;
+    new-instance v0, Landroid/graphics/Path;
+    invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
+    iput-object v0, p0, Lfx/V;->tp:Landroid/graphics/Path;
+    new-instance v0, Landroid/graphics/Matrix;
+    invoke-direct {v0}, Landroid/graphics/Matrix;-><init>()V
+    iput-object v0, p0, Lfx/V;->mx:Landroid/graphics/Matrix;
     return-void
 .end method
 
@@ -153,6 +165,20 @@
     add-float/2addr v1, v7
     iget-object v2, p0, Lfx/V;->rf:Landroid/graphics/RectF;
     invoke-virtual {v2, v6, v7, v0, v1}, Landroid/graphics/RectF;->set(FFFF)V
+    sget-object v0, Lfimg;->sp:Landroid/graphics/Path;
+    if-eqz v0, :fend
+    iget-object v1, p0, Lfx/V;->sr:Landroid/graphics/RectF;
+    const/4 v3, 0x0
+    sget v4, Lfimg;->spw:F
+    sget v5, Lfimg;->sph:F
+    invoke-virtual {v1, v3, v3, v4, v5}, Landroid/graphics/RectF;->set(FFFF)V
+    iget-object v3, p0, Lfx/V;->mx:Landroid/graphics/Matrix;
+    sget-object v4, Landroid/graphics/Matrix$ScaleToFit;->FILL:Landroid/graphics/Matrix$ScaleToFit;
+    invoke-virtual {v3, v1, v2, v4}, Landroid/graphics/Matrix;->setRectToRect(Landroid/graphics/RectF;Landroid/graphics/RectF;Landroid/graphics/Matrix$ScaleToFit;)Z
+    iget-object v4, p0, Lfx/V;->tp:Landroid/graphics/Path;
+    invoke-virtual {v4, v0}, Landroid/graphics/Path;->set(Landroid/graphics/Path;)V
+    invoke-virtual {v4, v3}, Landroid/graphics/Path;->transform(Landroid/graphics/Matrix;)V
+    :fend
     return-void
 .end method
 
@@ -174,7 +200,14 @@
     iget-object v5, p0, Lfx/V;->rf:Landroid/graphics/RectF;
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
     sget-object v6, Landroid/graphics/Region$Op;->DIFFERENCE:Landroid/graphics/Region$Op;
+    sget-object v7, Lfimg;->sp:Landroid/graphics/Path;
+    if-eqz v7, :rect
+    iget-object v7, p0, Lfx/V;->tp:Landroid/graphics/Path;
+    invoke-virtual {p1, v7, v6}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;Landroid/graphics/Region$Op;)Z
+    goto :dim
+    :rect
     invoke-virtual {p1, v5, v6}, Landroid/graphics/Canvas;->clipRect(Landroid/graphics/RectF;Landroid/graphics/Region$Op;)Z
+    :dim
     const v6, 0x99000000
     invoke-virtual {p1, v6}, Landroid/graphics/Canvas;->drawColor(I)V
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
@@ -185,6 +218,11 @@
     const/4 v6, -0x1
     invoke-virtual {v4, v6}, Landroid/graphics/Paint;->setColor(I)V
     invoke-virtual {p1, v5, v4}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
+    sget-object v7, Lfimg;->sp:Landroid/graphics/Path;
+    if-eqz v7, :nopath
+    iget-object v7, p0, Lfx/V;->tp:Landroid/graphics/Path;
+    invoke-virtual {p1, v7, v4}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+    :nopath
     sget-object v6, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
     invoke-virtual {v4, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
     return-void

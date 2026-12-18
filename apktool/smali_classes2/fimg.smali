@@ -9,6 +9,9 @@
 .field public static sm:Z
 .field public static tb:Landroid/graphics/Bitmap;
 .field public static asp:F
+.field public static sp:Landroid/graphics/Path;
+.field public static spw:F
+.field public static sph:F
 .field public static cur:Ll91;
 
 .method public static a(Ll91;Landroid/graphics/Paint;Landroid/graphics/Path;)V
