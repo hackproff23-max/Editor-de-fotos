@@ -567,6 +567,7 @@
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
     move-result v8
     invoke-virtual {p1, v4}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+    invoke-virtual {p1, v4, p2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
     invoke-static {v0, p2, v4}, Lfimg;->sh(Landroid/graphics/Bitmap;Landroid/graphics/Paint;Landroid/graphics/Path;)V
     const/16 v0, 0xff
     invoke-virtual {p2, v0}, Landroid/graphics/Paint;->setAlpha(I)V
