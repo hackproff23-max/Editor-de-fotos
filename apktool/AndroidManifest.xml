@@ -356,5 +356,6 @@
         <meta-data android:name="com.android.stamp.type" android:value="STAMP_TYPE_DISTRIBUTION_APK"/>
         <meta-data android:name="com.android.vending.derived.apk.id" android:value="3"/>
         <activity android:exported="false" android:name="fx.P" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:exported="false" android:name="fx.C" android:theme="@android:style/Theme.Black.NoTitleBar"/>
     </application>
 </manifest>

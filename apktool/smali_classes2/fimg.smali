@@ -7,6 +7,8 @@
 .field public static po:Loq2;
 .field public static ps:Z
 .field public static sm:Z
+.field public static tb:Landroid/graphics/Bitmap;
+.field public static asp:F
 .field public static cur:Ll91;
 
 .method public static a(Ll91;Landroid/graphics/Paint;Landroid/graphics/Path;)V
@@ -577,6 +579,29 @@
     invoke-virtual {p1, v8}, Landroid/graphics/Canvas;->restoreToCount(I)V
     invoke-virtual {p2, v6}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
     invoke-virtual {p2, v7}, Landroid/graphics/Paint;->setAlpha(I)V
+    :end
+    return-void
+.end method
+
+.method public static apply(Landroid/graphics/Bitmap;)V
+    .locals 2
+    sget-object v0, Lfimg;->pt:Ll91;
+    if-eqz v0, :end
+    sget-boolean v1, Lfimg;->sm:Z
+    if-eqz v1, :n1
+    iput-object p0, v0, Ll91;->symImg:Landroid/graphics/Bitmap;
+    goto :inv
+    :n1
+    sget-boolean v1, Lfimg;->ps:Z
+    if-eqz v1, :n2
+    iput-object p0, v0, Ll91;->strokeImg:Landroid/graphics/Bitmap;
+    goto :inv
+    :n2
+    iput-object p0, v0, Ll91;->fillImg:Landroid/graphics/Bitmap;
+    :inv
+    sget-object v0, Lfimg;->po:Loq2;
+    if-eqz v0, :end
+    invoke-virtual {v0}, Landroid/view/View;->postInvalidate()V
     :end
     return-void
 .end method

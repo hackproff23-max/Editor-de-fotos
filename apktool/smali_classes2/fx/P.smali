@@ -40,6 +40,20 @@
     invoke-static {p0, v1}, Lfimg;->load(Landroid/content/Context;Landroid/net/Uri;)Landroid/graphics/Bitmap;
     move-result-object v3
     if-eqz v3, :done
+    sput-object v3, Lfimg;->tb:Landroid/graphics/Bitmap;
+    invoke-virtual {v2}, Lj81;->J()F
+    move-result v4
+    const v5, 0x3d4ccccd
+    cmpl-float v5, v4, v5
+    if-gtz v5, :aspok
+    const/high16 v4, 0x3f800000
+    :aspok
+    sput v4, Lfimg;->asp:F
+    new-instance v5, Landroid/content/Intent;
+    const-class v0, Lfx/C;
+    invoke-direct {v5, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+    invoke-virtual {p0, v5}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    goto :done
     sget-boolean v4, Lfimg;->sm:Z
     if-eqz v4, :nosym
     iput-object v3, v2, Ll91;->symImg:Landroid/graphics/Bitmap;
